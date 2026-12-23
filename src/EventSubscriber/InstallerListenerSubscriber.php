@@ -27,7 +27,7 @@ class InstallerListenerSubscriber implements EventSubscriberInterface
 
         // Don't redirect the installer to itself
         // And when in dev, we want the profiler to run
-        if (preg_match('/(app_installer|profiler)/', $request->attributes->get('_route') ?? '')) {
+        if (preg_match('/(app_installer|_profile|_wdt)/', $request->attributes->get('_route') ?? '')) {
             return;
         }
 
